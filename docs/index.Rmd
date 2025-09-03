@@ -1,0 +1,281 @@
+---
+title: 'FUNÇÕES, OBJETOS E PACOTES </br> (AULA 02)'
+subtitle: 'R para Ciência de Dados' 
+author: 
+  - 'Prof. Victor Valerio'
+date: '_Última Atualização_: `r format(Sys.Date(), "%d-%m-%Y")`'
+output:
+  xaringan::moon_reader:
+    css: xaringan-themer.css
+    nature:
+      slideNumberFormat: "%current%"
+      highlightStyle: github
+      highlightLines: true
+      ratio: 16:9
+      countIncrementalSlides: true
+---
+
+```{r setup, include=FALSE}
+options(htmltools.dir.version = FALSE)
+knitr::opts_chunk$set(
+  fig.width=9, 
+  fig.height=3.5, 
+  fig.retina=3,
+  out.width = "100%",
+  cache = FALSE,
+  echo = FALSE,
+  message = FALSE, 
+  warning = FALSE,
+  hiline = TRUE,
+  fig.align = 'center'
+)
+
+
+```
+
+```{r xaringan-themer, include=FALSE, warning=FALSE}
+library(xaringanthemer)
+library(xaringanExtra)
+
+style_duo_accent(
+  primary_color = "#2F4F4F",
+  secondary_color = "#EAD7B7",
+  inverse_header_color = "#2B2B2B",
+  text_font_size = '30px',
+  header_h1_font_size = '3rem',
+  header_h2_font_size = '2rem',
+  header_h3_font_size = '1.5rem'
+)
+
+# RECURSOS DO SLIDE: ----
+use_scribble()
+use_search(show_icon = TRUE)
+```
+
+# APRESENTAÇÃO
+----
+
+- [**QUAL O OBJETIVO DA AULA?**](#objetivo_aula)
+
+- [**O QUE SÃO FUNÇÕES?**](#funcoes)
+
+- [**O QUE SÃO OBJETOS?**](#objetos)
+
+- [**O QUE SÃO PACOTES?**](#pacotes)
+
+---
+class: inverse, center, middle 
+name: objetivo_aula
+
+# QUAL O OBJETIVO DA AULA?
+
+```{r, echo = F, fig.align = 'center', fig.alt= 'Gif da série the office para apresentar o professor', out.width = '50%'}
+knitr::include_graphics('https://media.giphy.com/media/BpGWitbFZflfSUYuZ9/giphy.gif')
+```
+
+---
+<div style="text-align: justify">
+# OBJETIVO DA AULA
+----
+
+- Esta aula tem por objetivo principal **EXPLICAR COMO SE DÁ O FLUXO DE TRABALHO**
+em linguagem R.
+
+- Para isso, três conceitos são fundamentais:
+
+  - Objetos;
+  - Funções;
+  - Pacotes.
+
+
+---
+<div style="text-align: justify">
+
+# OBJETIVO DA AULA
+----
+
+```{r, echo = F, fig.align = 'center', out.width = '75%'}
+knitr::include_graphics('ciclo.PNG')
+```
+
+---
+<div style="text-align: justify">
+
+# OBJETIVO DA AULA
+----
+
+- **Importar**: Trazer os dados de diferentes fontes (planilhas, bancos de dados, 
+APIs, arquivos de texto etc.) para o ambiente R, garantindo que possam ser 
+utilizados nas análises.
+
+- **Organizar**: Estruturar e limpar os dados, ajustando formatos, corrigindo 
+inconsistências e preparando-os para etapas posteriores.
+
+- **Transformar**: Manipular variáveis e criar novas medidas ou indicadores que 
+melhor representem o fenômeno de interesse.
+
+---
+<div style="text-align: justify">
+
+# OBJETIVO DA AULA
+----
+
+- **Visualizar**: Explorar padrões e tendências por meio de gráficos e tabelas, 
+auxiliando na compreensão inicial e na comunicação das informações.
+
+- **Modelar**: Aplicar métodos estatísticos e de aprendizado de máquina para 
+explicar relações ou prever comportamentos com base nos dados.
+
+- **Comunicar**: Apresentar resultados de forma clara e acessível, utilizando 
+relatórios, painéis ou apresentações que traduzam a análise para diferentes públicos.
+
+
+---
+<div style="text-align: justify">
+# OBJETIVO DA AULA
+----
+
+- Portanto, o foco da aula de hoje está em programação na linguagem R.
+
+```{r, echo = F, fig.align = 'center', out.width = '50%'}
+knitr::include_graphics('foco_prog.PNG')
+```
+
+---
+class: inverse, center, middle 
+name: dicionario_r
+
+# O QUE SÃO FUNÇÕES?
+
+```{r, echo = F, fig.align = 'center', fig.alt= 'Gif da série the office para apresentar o professor', out.width = '50%'}
+knitr::include_graphics('https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbTJjajd4NzRpM2l5YnVjejJreHIxYWd0N2R1YnlzOGUwYThsYTc5YSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/hLCOMAFpzPVqT8Cr4A/giphy.gif')
+```
+
+---
+<div style="text-align: justify">
+
+# O QUE SÃO FUNÇÕES?
+----
+
+- **FUNÇÃO:** Um código que determina a **realização de uma tarefa específica**. Em
+geral, as funções aceitam **entradas** (**argumentos** da função) para produzirem uma 
+determinada **saída**. 
+
+  - **Funções matemáticas**: soma **"+"**, diferença **"-"**, divisão **"/"**, 
+  multiplicação **"*"**);
+  
+  - **Funções de manipulação de dados**;
+  
+  - **Funções estatísticas**.
+  
+  
+---
+class: inverse, center, middle 
+name: dicionario_r
+
+# O QUE SÃO OBJETOS?
+
+```{r, echo = F, fig.align = 'center', fig.alt= 'Gif da série the office para apresentar o professor', out.width = '50%'}
+knitr::include_graphics('https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cjhrZGh4am9rZ244azN4MHByeWw3YnF5eG5sN3o1djA2NjhtcWRlbSZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/xWMYPQodt6XHfyPBeS/giphy.gif')
+```
+
+---
+<div style="text-align: justify">
+
+# O QUE SÃO OBJETOS?
+----
+
+- **OBJETO:** Uma estrutura que armazena dados (número, conjunto de números, 
+imagens, texto, etc.). Para criar um objeto no R (ou seja, armazenar determinada 
+informação em um objeto) utiliza-se o sinal de atribuição "**<-**" (como se fosse 
+uma seta que mostra o dado que está sendo armazenado ao objeto). Os principais
+tipos de objetos são:
+
+  - **Vetores**: Um vetor é uma sequência de elementos do mesmo tipo. Pode ser 
+  um vetor numérico, de caracteres, lógico, entre outros.
+  
+  - **Matrizes**: Matrizes são vetores bidimensionais com elementos do mesmo tipo;
+
+---
+<div style="text-align: justify">
+
+# O QUE SÃO OBJETOS?
+----
+
+- **OBJETO:** Uma estrutura que armazena dados (número, conjunto de números, 
+imagens, texto, etc.). Para criar um objeto no R (ou seja, armazenar determinada 
+informação em um objeto) utiliza-se o sinal de atribuição "**<-**" (como se fosse 
+uma seta que mostra o dado que está sendo armazenado ao objeto). Os principais
+tipos de objetos são:
+    
+  - **Data Frame**: estruturas semelhantes a tabelas, onde as colunas podem ser 
+  de diferentes tipos. Eles são usados para armazenar conjuntos de dados tabulares;
+  
+  - **Lista**: coleções ordenadas de objetos, que podem ser de tipos diferentes.
+  
+---
+class: inverse, center, middle 
+name: dicionario_r
+
+# O QUE SÃO PACOTES?
+
+```{r, echo = F, fig.align = 'center', fig.alt= 'Gif da série the office para apresentar o professor', out.width = '50%'}
+knitr::include_graphics(
+'https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmk1MWllZnlzNnJodnZ1ajFzYWs1NXR1Mmw0czl5OTg0amExa2VneSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/09bVX2WzBhZK8KwhqP/giphy.gif')
+```
+
+---
+<div style="text-align: justify">
+
+# O QUE SÃO PACOTES?
+----
+
+- **PACOTES:** Conjunto de funções (ou conjuntos de dados) com documentação 
+relacionada e que se destinam a realizar tarefas específicas.
+
+- Existem milhares de pacotes disponíveis na comunidade R que cobrem uma ampla 
+gama de tarefas, desde análise de dados até criação de gráficos. Para usar as 
+funções de um pacote, você precisa instalá-lo e carregá-lo em sua sessão R.
+
+---
+# O QUE SÃO PACOTES?
+----
+
+```{r, echo = F, fig.align = 'center', out.width = '75%'}
+knitr::include_graphics('pacote_funcao.PNG')
+```
+
+---
+<div style="text-align: justify">
+
+# O QUE SÃO PACOTES?
+----
+
+- A linguagem R é principalmente uma **linguagem de programação orientada a funções**. 
+Isto é, o R permite a criação e manipulação de objetos (dados armazenados), por
+meio da execução de funções.
+
+- Esta é uma das grandes diferenças entre o R e o python (esta última, 
+linguagem orientada à objeto).
+
+
+---
+# O QUE SÃO PACOTES?
+----
+
+
+```{r, echo = F, fig.align = 'center', out.width = '75%'}
+knitr::include_graphics('console_script.png')
+```
+
+
+---
+class: inverse, center, middle
+
+
+```{r, echo = F, fig.align = 'center', fig.alt= 'Gif para agradecer pela atenção e o tema é da série the office', out.width = '80%'}
+
+knitr::include_graphics('https://media.giphy.com/media/n4oKYFlAcv2AU/giphy.gif')
+
+```
+
